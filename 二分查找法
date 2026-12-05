@@ -1,0 +1,65 @@
+/*用二分法在一个有序数列{1,2,3,4,5,6,7,8,9,10}中查找key值，若找到key则输出其在数组中对应的下标，否则输出not found。
+
+输入格式:
+直接输入一个要查找的正整数key。没有其它任何附加字符。
+
+输出格式:
+找到则在一行中按照“weizhi:下标”的格式输出其在数组中对应的下标，否则输出not found。
+
+输入样例:
+4
+输出样例:
+weizhi:3
+输入样例:
+15
+输出样例:
+not found
+代码长度限制
+16 KB
+时间限制
+400 ms
+内存限制
+64 MB
+栈限制
+8192 KB
+C (gcc)
+▾
+▾
+▾
+▾
+▾
+▾*/
+#include<stdio.h>
+int main()
+{
+    int a[]={1,2,3,4,5,6,7,8,9,10};
+    int key;
+    scanf("%d",&key);
+    int flag=0;
+    int left=0;
+    int right=9;
+    int mid;
+    while(left<=right)
+        {
+            mid=(left+right)/2;
+            if(a[mid]==key)
+            {
+                printf("weizhi:%d",mid);
+                flag=1;
+                break;
+            }
+            else if(a[mid]>key)//左侧查找
+            {
+                right=mid-1;
+            }
+            else
+            {
+                left=mid+1;
+            }
+        }
+    if(flag==0)
+    {
+        printf("not found");
+    }
+    return 0;
+}
