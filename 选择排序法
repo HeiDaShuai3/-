@@ -1,0 +1,48 @@
+/*本题要求将给定的个整数从大到小排序后输出。
+输入格式：
+输入第一行给出一个不超过10的正整数。第二行给出个整数，其间以空格分隔。
+输出格式：
+在一行中输出从大到小有序的数列，相邻数字间有一个空格，行末不得有多余空格。
+输入样例：
+[ in ]
+4
+5 1 7 6
+输出样例：
+[ out ]
+7 6 5 1*/
+#include<stdio.h>
+int main()
+{
+    int n;
+    scanf("%d",&n);
+    int a[11];
+    int t;
+    for(int i=0;i<n;i++)
+        {
+            scanf("%d",&a[i]);
+        }
+    for(int i=0;i<n-1;i++)
+        {
+            for(int j=i+1;j<n;j++)
+                {
+                    if(a[j]>a[i])
+                    {
+                        t=a[i];
+                        a[i]=a[j];
+                        a[j]=t;
+                    }
+                }
+        }
+    for(int i=0;i<n;i++)
+        {
+            if(i==0)
+            {
+                printf("%d",a[i]);
+            }
+            else
+            {
+                printf(" %d",a[i]);
+        }
+        }
+    return 0;
+}
